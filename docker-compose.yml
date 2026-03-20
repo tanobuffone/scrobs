@@ -1,0 +1,91 @@
+version: '3.8'
+
+# ──────────────────────────────────────────────────────────────
+# SCROBS docker-compose
+# Profiles:
+#   dev  → scrobs + redis (no password, dev ports)
+#   prod → scrobs + redis (password, restricted ports)
+# ──────────────────────────────────────────────────────────────
+
+x-scrobs-base: &scrobs-base
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: production
+  depends_on:
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+    interval: 30s
+    timeout: 10s
+    retries: 3
+    start_period: 40s
+  volumes:
+    - ./logs:/app/logs
+
+services:
+  # ── Development ─────────────────────────────────────────────
+  scrobs-dev:
+    <<: *scrobs-base
+    profiles: [dev]
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      HOST: 0.0.0.0
+      REDIS_URL: redis://redis:6379
+      REDIS_ENABLED: "true"
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      LOG_LEVEL: debug
+      CORS_ORIGIN: "*"
+      RATE_LIMIT_MAX: "1000"
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: deps  # skip test stage in dev for speed
+
+  # ── Production ───────────────────────────────────────────────
+  scrobs:
+    <<: *scrobs-base
+    profiles: [prod]
+    ports:
+      - "127.0.0.1:3000:3000"  # bind only to localhost — reverse proxy in front
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      REDIS_URL: redis://:${REDIS_PASSWORD:?REDIS_PASSWORD required}@redis:6379
+      REDIS_ENABLED: "true"
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN required in production}
+      RATE_LIMIT_WINDOW: ${RATE_LIMIT_WINDOW:-15}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-100}
+
+  # ── Redis (shared) ────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      ${REDIS_PASSWORD:+--requirepass ${REDIS_PASSWORD}}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    # Only expose Redis port in dev
+    profiles: [dev, prod]
+
+volumes:
+  redis_data:
+    driver: local

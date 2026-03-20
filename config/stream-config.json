@@ -1,0 +1,114 @@
+{
+  "video": {
+    "primaryStream": {
+      "id": "main-video",
+      "name": "Main Video Stream",
+      "enabled": true,
+      "source": "camera",
+      "deviceId": "camera-1",
+      "resolution": "1920x1080",
+      "frameRate": 30,
+      "bitrate": "5000kbps",
+      "codec": "h264",
+      "format": "mp4",
+      "quality": "high",
+      "bufferSize": "2MB",
+      "maxDuration": "3600s"
+    },
+    "secondaryStream": {
+      "id": "secondary-video",
+      "name": "Secondary Video Stream",
+      "enabled": false,
+      "source": "screen",
+      "deviceId": "screen-1",
+      "resolution": "1280x720",
+      "frameRate": 15,
+      "bitrate": "2000kbps",
+      "codec": "h264",
+      "format": "mp4",
+      "quality": "medium",
+      "bufferSize": "1MB",
+      "maxDuration": "1800s"
+    }
+  },
+  "audio": {
+    "primaryAudio": {
+      "id": "main-audio",
+      "name": "Main Audio Stream",
+      "enabled": true,
+      "source": "microphone",
+      "deviceId": "mic-1",
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitrate": "128kbps",
+      "codec": "aac",
+      "format": "mp3",
+      "quality": "high",
+      "bufferSize": "512KB"
+    },
+    "secondaryAudio": {
+      "id": "secondary-audio",
+      "name": "Secondary Audio Stream",
+      "enabled": false,
+      "source": "system",
+      "deviceId": "system-audio",
+      "sampleRate": 22050,
+      "channels": 1,
+      "bitrate": "64kbps",
+      "codec": "aac",
+      "format": "mp3",
+      "quality": "low",
+      "bufferSize": "256KB"
+    }
+  },
+  "streaming": {
+    "protocol": "rtmp",
+    "serverUrl": "rtmp://localhost/live",
+    "streamKey": "default-stream-key",
+    "maxBitrate": "8000kbps",
+    "minBitrate": "1000kbps",
+    "adaptiveBitrate": true,
+    "bufferTime": "2s",
+    "reconnectAttempts": 3,
+    "reconnectDelay": 5000
+  },
+  "recording": {
+    "enabled": true,
+    "format": "mp4",
+    "quality": "high",
+    "maxFileSize": "2GB",
+    "autoSplit": true,
+    "splitDuration": "1800s",
+    "outputDir": "./recordings",
+    "includeTimestamp": true,
+    "includeMetadata": true
+  },
+  "broadcast": {
+    "enabled": false,
+    "platform": "twitch",
+    "channel": "default-channel",
+    "delay": 0,
+    "maxViewers": 0,
+    "chatEnabled": true,
+    "chatModeration": true
+  },
+  "processing": {
+    "enabled": true,
+    "transcoding": true,
+    "hardwareAcceleration": true,
+    "maxConcurrentProcesses": 2,
+    "priority": "normal",
+    "tempDir": "./temp/processing"
+  },
+  "monitoring": {
+    "enabled": true,
+    "metrics": ["cpu", "memory", "network", "disk"],
+    "interval": 1000,
+    "alerts": ["high-cpu", "low-memory", "network-loss"],
+    "thresholds": {
+      "cpu": 80,
+      "memory": 80,
+      "disk": 90
+    }
+  }
+}

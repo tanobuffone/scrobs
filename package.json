@@ -1,0 +1,58 @@
+{
+  "name": "scrobs",
+  "version": "2.0.0",
+  "description": "SCROBS — Cross-platform streaming configuration management system (scrcpy, plugins, Redis)",
+  "main": "src/server.js",
+  "scripts": {
+    "scrobs":           "node scripts/scrobs.js",
+    "setup":            "node scripts/scrobs.js setup",
+    "start":            "node src/server.js",
+    "dev":              "nodemon src/server.js",
+    "test":             "jest --forceExit --coverage",
+    "test:unit":        "jest --testPathPattern=tests/unit --forceExit --no-coverage",
+    "test:integration": "jest --testPathPattern=tests/integration --forceExit --no-coverage",
+    "test:watch":       "jest --watch --forceExit",
+    "health":           "node scripts/scrobs.js health",
+    "status":           "node scripts/scrobs.js status",
+    "lint":             "eslint src/",
+    "lint:fix":         "eslint src/ --fix",
+    "audit":            "npm audit",
+    "docker:dev":       "node scripts/scrobs.js docker:dev",
+    "docker:prod":      "node scripts/scrobs.js docker:prod",
+    "docker:down":      "node scripts/scrobs.js docker:down",
+    "docker:logs":      "node scripts/scrobs.js docker:logs",
+    "docker:build":     "docker build -t scrobs:latest -f docker/Dockerfile ."
+  },
+  "keywords": [
+    "config",
+    "management",
+    "streaming",
+    "scrcpy",
+    "cross-platform",
+    "api"
+  ],
+  "author": "Federico",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "dotenv": "^16.3.1",
+    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^7.1.5",
+    "rate-limiter-flexible": "^5.0.0",
+    "ws": "^8.16.0",
+    "redis": "^4.6.0",
+    "winston": "^3.11.0",
+    "joi": "^17.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.2",
+    "eslint": "^8.56.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

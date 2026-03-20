@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "Configuration Management System",
+    "version": "1.0.0",
+    "environment": "development",
+    "debugMode": true,
+    "autoSave": true
+  },
+  "paths": {
+    "configDir": "./config",
+    "dataDir": "./data",
+    "logsDir": "./logs",
+    "tempDir": "./temp",
+    "backupDir": "./backups"
+  },
+  "network": {
+    "httpPort": 8080,
+    "httpsPort": 8443,
+    "apiEndpoint": "http://localhost:8080/api",
+    "timeout": 30000,
+    "maxConnections": 100
+  },
+  "security": {
+    "enableEncryption": true,
+    "encryptionKey": "default-encryption-key-change-in-production",
+    "enableAuthentication": true,
+    "sessionTimeout": 3600000
+  },
+  "logging": {
+    "level": "info",
+    "fileSizeLimit": "10MB",
+    "maxFiles": 5,
+    "colorize": true,
+    "timestampFormat": "YYYY-MM-DD HH:mm:ss"
+  },
+  "performance": {
+    "maxMemoryUsage": "2GB",
+    "cacheSize": "256MB",
+    "maxConcurrentTasks": 10,
+    "autoCleanup": true
+  },
+  "hotReload": {
+    "enabled": true,
+    "interval": 5000,
+    "watchFiles": [
+      "config/config.json",
+      "config/device-config.json",
+      "config/stream-config.json"
+    ]
+  }
+}

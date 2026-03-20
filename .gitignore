@@ -1,0 +1,37 @@
+# ── Environment ───────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ── Dependencies ──────────────────────────────────────────────
+node_modules/
+
+# ── Build / coverage ──────────────────────────────────────────
+coverage/
+dist/
+build/
+
+# ── Runtime data ──────────────────────────────────────────────
+logs/
+*.log
+data/
+temp/
+backups/
+
+# ── Editor / OS ───────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Misc ──────────────────────────────────────────────────────
+health-check-test.txt
+deploy/
+
+# ── Internal / unrelated docs ─────────────────────────────────
+docs/
+DEPLOYMENT_READINESS_REPORT.md
+DEPLOYMENT_SUMMARY.md
+config-demo.js

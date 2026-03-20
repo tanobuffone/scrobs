@@ -1,0 +1,30 @@
+# Dependencies — reinstalled in Docker
+node_modules/
+
+# Test artifacts
+coverage/
+tests/
+*.test.js
+*.spec.js
+
+# Dev files
+.env
+.env.*
+!.env.example
+*.log
+logs/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docs / misc
+docs/
+*.md
+!README.md

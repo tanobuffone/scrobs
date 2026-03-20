@@ -1,0 +1,123 @@
+{
+  "devices": [
+    {
+      "id": "primary",
+      "name": "Main Device",
+      "type": "desktop",
+      "platform": "windows",
+      "osVersion": "11",
+      "manufacturer": "Generic",
+      "model": "Desktop PC",
+      "enabled": true,
+      "priority": 1,
+      "adbDevice": false
+    },
+    {
+      "id": "secondary",
+      "name": "Secondary Device",
+      "type": "laptop",
+      "platform": "windows",
+      "osVersion": "11",
+      "manufacturer": "Generic",
+      "model": "Laptop",
+      "enabled": false,
+      "priority": 2,
+      "adbDevice": false
+    }
+  ],
+  "inputDevices": {
+    "keyboard": {
+      "enabled": true,
+      "layout": "en-US",
+      "repeatDelay": 500,
+      "repeatRate": 30
+    },
+    "mouse": {
+      "enabled": true,
+      "sensitivity": 1.0,
+      "acceleration": true,
+      "scrollSpeed": 1.0
+    },
+    "touchscreen": {
+      "enabled": false,
+      "multiTouch": true,
+      "gestureSupport": true
+    }
+  },
+  "outputDevices": {
+    "display": {
+      "primaryMonitor": {
+        "id": "monitor-1",
+        "name": "Primary Monitor",
+        "resolution": "1920x1080",
+        "refreshRate": 60,
+        "colorDepth": 24,
+        "enabled": true
+      },
+      "secondaryMonitor": {
+        "id": "monitor-2",
+        "name": "Secondary Monitor",
+        "resolution": "1920x1080",
+        "refreshRate": 60,
+        "colorDepth": 24,
+        "enabled": false
+      }
+    },
+    "audio": {
+      "outputDevice": {
+        "id": "audio-output",
+        "name": "Speakers",
+        "volume": 50,
+        "muted": false,
+        "enabled": true
+      },
+      "inputDevice": {
+        "id": "audio-input",
+        "name": "Microphone",
+        "volume": 50,
+        "muted": false,
+        "enabled": true
+      }
+    }
+  },
+  "storage": {
+    "primaryDrive": {
+      "id": "C:",
+      "name": "System Drive",
+      "type": "SSD",
+      "totalSpace": "500GB",
+      "freeSpace": "200GB",
+      "enabled": true
+    },
+    "backupDrive": {
+      "id": "D:",
+      "name": "Backup Drive",
+      "type": "HDD",
+      "totalSpace": "2TB",
+      "freeSpace": "1.5TB",
+      "enabled": false
+    }
+  },
+  "networkDevices": {
+    "primaryNetwork": {
+      "id": "ethernet",
+      "name": "Ethernet Connection",
+      "type": "wired",
+      "ipAddress": "192.168.1.100",
+      "subnetMask": "255.255.255.0",
+      "gateway": "192.168.1.1",
+      "enabled": true,
+      "speed": "1Gbps"
+    },
+    "secondaryNetwork": {
+      "id": "wifi",
+      "name": "Wi-Fi Connection",
+      "type": "wireless",
+      "ipAddress": "192.168.1.101",
+      "subnetMask": "255.255.255.0",
+      "gateway": "192.168.1.1",
+      "enabled": false,
+      "speed": "300Mbps"
+    }
+  }
+}
